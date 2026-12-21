@@ -33,8 +33,12 @@ export function TopBar() {
           <span className="text-lg font-light text-ink-muted">.fm</span>
         </Link>
         <p className="ml-4 hidden truncate text-sm font-medium text-ink-muted md:block">
-          {crumb.group}
-          <span className="mx-2 text-ink-muted/60">›</span>
+          {crumb.group && (
+            <>
+              {crumb.group}
+              <span className="mx-2 text-ink-muted/60">›</span>
+            </>
+          )}
           <span className="font-semibold text-ink">{crumb.label}</span>
         </p>
       </div>
