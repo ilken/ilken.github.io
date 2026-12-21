@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "include": [
+    "/boulevard-dex",
+    "/boulevard-dex/*",
+    "/minechester-reborn",
+    "/minechester-reborn/*",
+    "/GameOfColours",
+    "/GameOfColours/*",
+    "/pr-pocket",
+    "/pr-pocket/*",
+    "/wc26-sweepstake",
+    "/wc26-sweepstake/*",
+    "/f1-calendar",
+    "/f1-calendar/*",
+    "/plai",
+    "/plai/*"
+  ],
+  "exclude": []
+}
