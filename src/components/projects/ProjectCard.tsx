@@ -1,6 +1,9 @@
 import { useCallback } from 'react'
 
-import { ExternalLinkIcon } from '@/components/icons'
+import { Artwork } from '@/components/ui/Artwork'
+import { Card } from '@/components/ui/Card'
+import { ExternalLink } from '@/components/ui/ExternalLink'
+import { Pill } from '@/components/ui/Pill'
 import type { ProjectEntry, ProjectLink } from '@/data/projects.constants'
 import { trackEvent } from '@/lib/analytics'
 
@@ -19,7 +22,7 @@ export function ProjectCard({ project }: { project: ProjectEntry }) {
   const liveUrl = project.links.find((link) => link.label === 'Live')?.url
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-cream-raised shadow-card transition-transform duration-250 hover:-translate-y-0.5">
+    <Card interactive>
       {project.imageUrl ? (
         <div className="h-36 overflow-hidden">
           <img
@@ -30,11 +33,7 @@ export function ProjectCard({ project }: { project: ProjectEntry }) {
           />
         </div>
       ) : (
-        <div
-          className={`grid h-36 place-items-center bg-gradient-to-br text-5xl ${project.accentClass}`}
-        >
-          <span aria-hidden>{project.monogram}</span>
-        </div>
+        <Artwork icon={project.icon} gradientClass={project.accentClass} />
       )}
       <div className="p-5">
         <div className="flex items-center justify-between gap-3">
@@ -53,27 +52,17 @@ export function ProjectCard({ project }: { project: ProjectEntry }) {
               project.name
             )}
           </h3>
-          <span className="rounded-full bg-chrome px-3 py-1 text-xs font-semibold text-lime">
-            {project.role}
-          </span>
+          <Pill tone="chrome">{project.role}</Pill>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{project.tagline}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           {project.links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              onClick={handleLinkClick(link)}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 transition-colors duration-150 hover:text-ember hover:underline"
-            >
+            <ExternalLink key={link.url} href={link.url} onClick={handleLinkClick(link)}>
               {link.label}
-              <ExternalLinkIcon className="size-3.5" />
-            </a>
+            </ExternalLink>
           ))}
         </div>
       </div>
-    </article>
+    </Card>
   )
 }

@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { ExternalLinkIcon, TrophyIcon } from '@/components/icons'
+import { Card } from '@/components/ui/Card'
+import { Pill } from '@/components/ui/Pill'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { EDUCATION } from '@/data/education.constants'
 
@@ -12,10 +14,7 @@ function EducationPage() {
       <SectionHeader title="Education" />
       <div className="grid gap-5">
         {EDUCATION.map((entry) => (
-          <article
-            key={`${entry.degree}-${entry.period}`}
-            className="rounded-2xl bg-cream-raised p-6 shadow-card"
-          >
+          <Card key={`${entry.degree}-${entry.period}`} className="p-6">
             <p className="text-xs font-semibold tracking-[0.18em] text-ink-muted uppercase">
               {entry.period}
             </p>
@@ -24,9 +23,7 @@ function EducationPage() {
               {entry.degree} · {entry.field}
             </p>
             <div className="mt-4 flex items-center gap-2">
-              <span className="rounded-full bg-lime px-3 py-1 text-xs font-bold text-lime-ink">
-                {entry.grade}
-              </span>
+              <Pill tone="lime">{entry.grade}</Pill>
               {entry.note && <span className="text-xs text-ink-muted">{entry.note}</span>}
             </div>
             {entry.achievement && (
@@ -56,7 +53,7 @@ function EducationPage() {
                 </div>
               </div>
             )}
-          </article>
+          </Card>
         ))}
       </div>
     </div>

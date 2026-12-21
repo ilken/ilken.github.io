@@ -15,6 +15,7 @@ import { Route as HobbiesRouteImport } from './routes/hobbies'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as EducationRouteImport } from './routes/education'
+import { Route as DesignRouteImport } from './routes/design'
 import { Route as BooksRouteImport } from './routes/books'
 import { Route as AlbumsRouteImport } from './routes/albums'
 import { Route as IndexRouteImport } from './routes/index'
@@ -49,6 +50,11 @@ const EducationRoute = EducationRouteImport.update({
   path: '/education',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignRoute = DesignRouteImport.update({
+  id: '/design',
+  path: '/design',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BooksRoute = BooksRouteImport.update({
   id: '/books',
   path: '/books',
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/albums': typeof AlbumsRoute
   '/books': typeof BooksRoute
+  '/design': typeof DesignRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/games': typeof GamesRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/albums': typeof AlbumsRoute
   '/books': typeof BooksRoute
+  '/design': typeof DesignRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/games': typeof GamesRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/albums': typeof AlbumsRoute
   '/books': typeof BooksRoute
+  '/design': typeof DesignRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/games': typeof GamesRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/albums'
     | '/books'
+    | '/design'
     | '/education'
     | '/experience'
     | '/games'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/'
     | '/albums'
     | '/books'
+    | '/design'
     | '/education'
     | '/experience'
     | '/games'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/'
     | '/albums'
     | '/books'
+    | '/design'
     | '/education'
     | '/experience'
     | '/games'
@@ -139,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlbumsRoute: typeof AlbumsRoute
   BooksRoute: typeof BooksRoute
+  DesignRoute: typeof DesignRoute
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
   GamesRoute: typeof GamesRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design': {
+      id: '/design'
+      path: '/design'
+      fullPath: '/design'
+      preLoaderRoute: typeof DesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/books': {
       id: '/books'
       path: '/books'
@@ -219,6 +239,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlbumsRoute: AlbumsRoute,
   BooksRoute: BooksRoute,
+  DesignRoute: DesignRoute,
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
   GamesRoute: GamesRoute,

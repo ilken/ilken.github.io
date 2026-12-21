@@ -8,7 +8,7 @@ export function NowPlayingPanel() {
   const upNext = queue.slice(index + 1, index + 4)
 
   return (
-    <aside className="hidden w-72 shrink-0 flex-col gap-5 overflow-y-auto rounded-2xl bg-cream-raised p-5 xl:flex">
+    <aside className="surface-light hidden w-72 shrink-0 flex-col gap-5 overflow-y-auto rounded-2xl bg-cream-raised p-5 xl:flex">
       <div className="flex items-center gap-2">
         <NowPlayingIcon className="size-5 text-ink" />
         <h2 className="text-base font-bold text-ink">Now Playing</h2>

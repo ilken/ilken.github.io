@@ -50,7 +50,7 @@ export function MobileNav() {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-chrome px-6 py-6">
+        <div className="surface-dark fixed inset-0 z-50 flex flex-col overflow-y-auto bg-chrome px-6 py-6">
           <div className="flex items-center justify-between">
             <Link to="/" onClick={handleClose} className="flex items-center gap-2 px-3">
               <span className="size-2.5 rounded-full bg-lime" aria-hidden />
