@@ -26,7 +26,7 @@ export const PROJECTS: ProjectEntry[] = [
     imageUrl: '/projects/colour-rush.jpg',
     category: 'game',
     links: [
-      { label: 'Live', url: 'https://ilken.github.io/GameOfColours/' },
+      { label: 'Live', url: '/GameOfColours/' },
       { label: 'GitHub', url: 'https://github.com/ilken/GameOfColours' },
     ],
   },
@@ -39,7 +39,7 @@ export const PROJECTS: ProjectEntry[] = [
     imageUrl: '/projects/minechester-reborn.jpg',
     category: 'game',
     links: [
-      { label: 'Live', url: 'https://ilken.github.io/minechester-reborn/' },
+      { label: 'Live', url: '/minechester-reborn/' },
       { label: 'GitHub', url: 'https://github.com/ilken/minechester-reborn' },
     ],
   },
@@ -51,7 +51,7 @@ export const PROJECTS: ProjectEntry[] = [
     accentClass: 'from-[#1b2233] to-[#0d1119]',
     imageUrl: '/projects/boulevard-dex.jpg',
     links: [
-      { label: 'Live', url: 'https://ilken.github.io/boulevard-dex/' },
+      { label: 'Live', url: '/boulevard-dex/' },
       { label: 'GitHub', url: 'https://github.com/ilken/boulevard-dex' },
     ],
   },
@@ -76,7 +76,7 @@ export const PROJECTS: ProjectEntry[] = [
     accentClass: 'from-[#1f6f50] to-[#123f2e]',
     imageUrl: '/projects/wc26-sweepstake.jpg',
     links: [
-      { label: 'Live', url: 'https://ilken.github.io/wc26-sweepstake/' },
+      { label: 'Live', url: '/wc26-sweepstake/' },
       { label: 'GitHub', url: 'https://github.com/ilken/wc26-sweepstake' },
     ],
   },
