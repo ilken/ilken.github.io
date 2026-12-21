@@ -74,10 +74,12 @@ export function NavMenu() {
               </button>
             </div>
 
-            <nav className="mt-8 flex flex-col gap-8">
+            <nav className="mt-8 flex flex-col gap-7">
               {NAV_GROUPS.map((group) => (
-                <div key={group.heading}>
-                  <p className="mb-3 px-3 text-xl font-bold text-chrome-text">{group.heading}</p>
+                <div key={group.heading ?? 'home'}>
+                  {group.heading && (
+                    <p className="mb-3 px-3 text-xl font-bold text-chrome-text">{group.heading}</p>
+                  )}
                   <ul className="flex flex-col gap-1">
                     {group.items.map((item) => (
                       <li key={item.to}>
