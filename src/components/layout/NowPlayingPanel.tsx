@@ -8,7 +8,7 @@ export function NowPlayingPanel() {
   const upNext = queue.slice(index + 1, index + 4)
 
   return (
-    <aside className="surface-light hidden w-72 shrink-0 flex-col gap-5 overflow-y-auto rounded-2xl bg-cream-raised p-5 xl:flex">
+    <aside className="surface-light hidden w-72 shrink-0 flex-col gap-5 overflow-y-auto rounded-2xl bg-cream-raised p-5 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)] lg:flex">
       <div className="flex items-center gap-2">
         <NowPlayingIcon className="size-5 text-ink" />
         <h2 className="text-base font-bold text-ink">Now Playing</h2>
@@ -19,7 +19,7 @@ export function NowPlayingPanel() {
           <img
             src={upscaleArtwork(current.artworkUrl, 400)}
             alt={current.album}
-            className="aspect-square w-full rounded-2xl object-cover shadow-card"
+            className="mx-auto aspect-square w-full max-w-[max(6rem,calc(100dvh-30rem))] rounded-2xl object-cover shadow-card"
           />
           <div>
             <MarqueeText
@@ -30,7 +30,7 @@ export function NowPlayingPanel() {
           </div>
         </>
       ) : (
-        <div className="grid aspect-square w-full place-items-center rounded-2xl bg-cream-sunken">
+        <div className="mx-auto grid aspect-square w-full max-w-[max(6rem,calc(100dvh-30rem))] place-items-center rounded-2xl bg-cream-sunken">
           <div className="px-6 text-center">
             <NowPlayingIcon className="mx-auto size-8 text-ink-muted" />
             <p className="mt-3 text-sm text-ink-muted">

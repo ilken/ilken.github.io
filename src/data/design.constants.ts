@@ -14,7 +14,7 @@ export const COLOR_GROUPS: ColorGroup[] = [
   {
     name: 'Chrome',
     tokens: [
-      { token: 'chrome', role: 'Sidebar, player bar' },
+      { token: 'chrome', role: 'Menu drawer, player bar' },
       { token: 'chrome-raised', role: 'Active pill, hover' },
       { token: 'chrome-text', role: 'Text on chrome', on: 'chrome' },
       { token: 'chrome-muted', role: 'Secondary text on chrome', on: 'chrome-raised' },

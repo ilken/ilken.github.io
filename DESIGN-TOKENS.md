@@ -42,7 +42,8 @@ Source of truth: the music-player reference design (dark warm-grey chrome, cream
 
 ## Layout
 
-- App shell: fixed sidebar (~230px, chrome) · scrollable cream main · Now Playing panel (~300px, cream-raised, hidden < xl) · fixed bottom player bar (chrome, full width).
+- App shell: top bar with burger menu and logo · scrollable cream main · Now Playing panel (~300px, cream-raised, hidden < lg; artwork shrinks with the window height so the panel fits short screens) · fixed bottom player bar (chrome, full width).
+- Navigation lives in a chrome drawer at every width: full-screen on phones, a 320px left drawer over a dimmed backdrop from `sm`.
 - Content max-width none; generous 32–40px gutters.
 
 ## Accessibility

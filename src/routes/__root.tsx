@@ -2,7 +2,6 @@ import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
 
 import { NowPlayingPanel } from '@/components/layout/NowPlayingPanel'
 import { PlayerBar } from '@/components/layout/PlayerBar'
-import { Sidebar } from '@/components/layout/Sidebar'
 import { TopBar } from '@/components/layout/TopBar'
 import { buttonClass } from '@/components/ui/button.styles'
 
@@ -18,8 +17,7 @@ function RootLayout() {
         Skip to content
       </a>
       <div className="flex min-h-0 flex-1">
-        <Sidebar />
-        <div className="mx-3 mt-3 flex min-w-0 flex-1 gap-3 lg:ml-0">
+        <div className="mx-3 mt-3 flex min-w-0 flex-1 gap-3">
           <main
             id="main"
             tabIndex={-1}
