@@ -8,7 +8,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, seeAllTo }: SectionHeaderProps) {
   return (
     <div className="mb-4 flex items-baseline justify-between">
-      <h2 className="text-[22px] font-bold tracking-tight text-ink">
+      <h2 className="text-title font-bold tracking-tight text-ink">
         {title}
         <span
           key={title}

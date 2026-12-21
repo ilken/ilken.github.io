@@ -26,6 +26,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: '/games', label: 'Games' },
       { to: '/hobbies', label: 'Hobbies' },
       { to: '/books', label: 'Books' },
+      { to: '/design', label: 'Design system' },
     ],
   },
 ]

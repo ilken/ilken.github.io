@@ -1,4 +1,5 @@
 import { HeartIcon, LocationIcon, PlayIcon } from '@/components/icons'
+import { Button } from '@/components/ui/Button'
 import { PROFILE } from '@/data/profile.constants'
 import type { PlayerTrack } from '@/player/player.types'
 import { usePlayer } from '@/player/use-player'
@@ -7,8 +8,8 @@ export function HomeHero({ tracks }: { tracks: PlayerTrack[] }) {
   const { playQueue } = usePlayer()
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ember to-ember-deep p-8 text-cream sm:p-10">
-      <div className="stagger relative z-10 max-w-xl">
+    <section className="surface-ember relative overflow-hidden rounded-3xl bg-gradient-to-br from-ember to-ember-deep p-8 text-cream sm:p-10">
+      <div className="stagger relative z-10 max-w-md lg:max-w-lg">
         <p className="text-xs font-semibold tracking-[0.2em] text-cream/70 uppercase">
           Curated engineer
         </p>
@@ -29,15 +30,14 @@ export function HomeHero({ tracks }: { tracks: PlayerTrack[] }) {
           </span>
         </div>
 
-        <button
-          type="button"
+        <Button
           onClick={() => playQueue(tracks, 0)}
           disabled={tracks.length === 0}
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-bold text-lime-ink transition-transform duration-150 hover:scale-[1.03] disabled:opacity-50"
+          className="mt-7"
         >
           <PlayIcon className="size-4" />
           Play my mixtape
-        </button>
+        </Button>
       </div>
 
       <img

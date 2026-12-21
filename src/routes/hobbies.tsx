@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { ExternalLinkIcon } from '@/components/icons'
+import { Artwork } from '@/components/ui/Artwork'
+import { Card } from '@/components/ui/Card'
+import { ExternalLink } from '@/components/ui/ExternalLink'
+import { Pill } from '@/components/ui/Pill'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { HOBBIES, type HobbyEntry } from '@/data/hobbies.constants'
 
@@ -24,15 +27,8 @@ function HobbiesPage() {
 
 function HobbyCard({ hobby }: { hobby: HobbyEntry }) {
   return (
-    <article className="overflow-hidden rounded-2xl bg-cream-raised shadow-card transition-transform duration-250 hover:-translate-y-0.5">
-      <div
-        className={`grid h-28 place-items-center bg-gradient-to-br text-5xl ${hobby.accentClass}`}
-      >
-        {/* emoji ignore text color; plain glyphs like ♞ need it on the dark gradients */}
-        <span aria-hidden className="text-cream/90">
-          {hobby.monogram}
-        </span>
-      </div>
+    <Card interactive>
+      <Artwork icon={hobby.icon} gradientClass={hobby.accentClass} className="h-28" />
       <div className="p-5">
         <p className="text-xs font-semibold tracking-[0.15em] text-ink-muted uppercase">
           {hobby.playlistLabel}
@@ -41,29 +37,17 @@ function HobbyCard({ hobby }: { hobby: HobbyEntry }) {
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{hobby.description}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {hobby.stats.map((stat) => (
-            <span
-              key={stat}
-              className="rounded-full bg-cream-sunken px-3 py-1 text-xs font-semibold text-ink-soft"
-            >
-              {stat}
-            </span>
+            <Pill key={stat}>{stat}</Pill>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           {hobby.links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 transition-colors duration-150 hover:text-ember hover:underline"
-            >
+            <ExternalLink key={link.url} href={link.url}>
               {link.label}
-              <ExternalLinkIcon className="size-3.5" />
-            </a>
+            </ExternalLink>
           ))}
         </div>
       </div>
-    </article>
+    </Card>
   )
 }
