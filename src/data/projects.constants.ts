@@ -88,7 +88,7 @@ export const PROJECTS: ProjectEntry[] = [
     accentClass: 'from-[#3d2e6b] to-[#241a44]',
     imageUrl: '/projects/plai.jpg',
     links: [
-      { label: 'Live', url: 'https://plai-orcin.vercel.app' },
+      { label: 'Live', url: '/plai/' },
       { label: 'GitHub', url: 'https://github.com/ilken/plai' },
     ],
   },
@@ -100,7 +100,7 @@ export const PROJECTS: ProjectEntry[] = [
     accentClass: 'from-[#8a1f1f] to-[#4d0f0f]',
     imageUrl: '/projects/f1-calendar.jpg',
     links: [
-      { label: 'Live', url: 'https://f1-calendar-one.vercel.app' },
+      { label: 'Live', url: '/f1-calendar/' },
       { label: 'GitHub', url: 'https://github.com/ilken/f1-calendar' },
     ],
   },
