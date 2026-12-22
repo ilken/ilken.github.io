@@ -14,7 +14,9 @@
     "/f1-calendar",
     "/f1-calendar/*",
     "/plai",
-    "/plai/*"
+    "/plai/*",
+    "/small-world-explorers",
+    "/small-world-explorers/*"
   ],
   "exclude": []
 }

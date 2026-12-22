@@ -3,6 +3,7 @@ import {
   BombIcon,
   CarIcon,
   FootballIcon,
+  GlobeIcon,
   type IconComponent,
   MusicIcon,
   PaletteIcon,
@@ -29,6 +30,17 @@ export interface ProjectEntry {
 }
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    name: 'Small World Explorers',
+    tagline:
+      'Fly a little globe, meet animals with a story to tell — a narrated world game for kids.',
+    role: 'Creator',
+    icon: GlobeIcon,
+    accentClass: 'from-[#1d7f97] to-[#0d3f5c]',
+    imageUrl: '/projects/small-world-explorers.jpg',
+    category: 'game',
+    links: [{ label: 'Live', url: '/small-world-explorers/' }],
+  },
   {
     name: 'Colour Rush',
     tagline: 'Spot the odd colour out before the timer runs out — a PixiJS arcade game.',

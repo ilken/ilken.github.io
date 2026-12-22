@@ -7,6 +7,7 @@ const APPS: Record<string, string> = {
   'wc26-sweepstake': 'wc26-sweepstake-9ak',
   'f1-calendar': 'f1-calendar-8kn',
   plai: 'plai-93p',
+  'small-world-explorers': 'small-world-explorers',
 }
 
 interface Context {
