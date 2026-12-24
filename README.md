@@ -8,7 +8,7 @@ Personal portfolio at [ilken.pages.dev](https://ilken.pages.dev), skinned as a m
 - Tailwind CSS v4
 - TanStack Router (file-based) + TanStack Query
 - iTunes Search API (no key, client-side fetch)
-- Deployed to GitHub Pages via Actions
+- Deployed to Cloudflare Pages via Actions; `ilken.github.io` redirects there
 
 ## Develop
 
