@@ -2,6 +2,7 @@ import {
   BoltIcon,
   BombIcon,
   CarIcon,
+  ChessRookIcon,
   FootballIcon,
   GlobeIcon,
   type IconComponent,
@@ -30,6 +31,16 @@ export interface ProjectEntry {
 }
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    name: 'Beach Chess',
+    tagline: 'A sandy first chess game — meet the pieces, collect shells and build a sandcastle.',
+    role: 'Creator',
+    icon: ChessRookIcon,
+    accentClass: 'from-[#58c3ee] to-[#1597b5]',
+    imageUrl: '/projects/beach-chess.jpg',
+    category: 'game',
+    links: [{ label: 'Live', url: '/beach-chess/' }],
+  },
   {
     name: 'Small World Explorers',
     tagline:

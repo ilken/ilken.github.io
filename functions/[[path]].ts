@@ -8,6 +8,7 @@ const APPS: Record<string, string> = {
   'f1-calendar': 'f1-calendar-8kn',
   plai: 'plai-93p',
   'small-world-explorers': 'small-world-explorers',
+  'beach-chess': 'beach-chess',
 }
 
 interface Context {

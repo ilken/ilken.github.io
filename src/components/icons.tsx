@@ -169,6 +169,23 @@ export function TrophyIcon({ className }: IconProps) {
 
 // Artwork icons below are Tabler Icons (MIT), matching the 2px round stroke above.
 
+export function ChessRookIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M8 16l1-9h6l1 9M6 4v3h12V4M10 4v3M14 4v3M7 20h10a2 2 0 0 0 0-4H7a2 2 0 0 0 0 4z" />
+    </svg>
+  )
+}
+
 export function GlobeIcon({ className }: IconProps) {
   return (
     <svg
