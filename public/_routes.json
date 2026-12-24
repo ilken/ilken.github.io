@@ -16,7 +16,9 @@
     "/plai",
     "/plai/*",
     "/small-world-explorers",
-    "/small-world-explorers/*"
+    "/small-world-explorers/*",
+    "/beach-chess",
+    "/beach-chess/*"
   ],
   "exclude": []
 }
