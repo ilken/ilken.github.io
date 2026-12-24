@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Moving your saved data…</title>
+    <script>
+      // Receives what an app saved on ilken.github.io, sent by the redirect page there.
+      const FROM = 'https://ilken.github.io'
+      const KEYS =
+        /^(boulevard-dex\/|minechester\/|colour-rush\/|wc26-sweepstake-|pr-pocket:(?!pat$))/
+      let next = '/'
+      try {
+        const { to, saved } = JSON.parse(decodeURIComponent(location.hash.slice(1)))
+        const target = new URL(to, location.origin)
+        if (target.origin === location.origin) next = target.href
+        if (new URL(document.referrer).origin === FROM) {
+          for (const [key, value] of Object.entries(saved)) {
+            const isNew = KEYS.test(key) && localStorage.getItem(key) === null
+            if (isNew && typeof value === 'string') localStorage.setItem(key, value)
+          }
+        }
+      } catch {}
+      location.replace(next)
+    </script>
+  </head>
+  <body></body>
+</html>

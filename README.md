@@ -1,6 +1,6 @@
 # ilken.github.io
 
-Personal portfolio at [ilken.github.io](https://ilken.github.io), skinned as a music-streaming app. The home page renders my actual music taste — Linkin Park, maNga and Duman — live from the iTunes Search API, and the player really plays 30-second previews. Alongside the library sit Experience, Education, Projects, Hobbies and Books pages.
+Personal portfolio at [ilken.pages.dev](https://ilken.pages.dev), skinned as a music-streaming app. The home page renders my actual music taste — Linkin Park, maNga and Duman — live from the iTunes Search API, and the player really plays 30-second previews. Alongside the library sit Experience, Education, Projects, Hobbies and Books pages.
 
 ## Stack
 
