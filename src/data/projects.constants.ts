@@ -6,6 +6,7 @@ import {
   FootballIcon,
   GlobeIcon,
   type IconComponent,
+  IdIcon,
   MusicIcon,
   PaletteIcon,
   SteeringWheelIcon,
@@ -31,6 +32,16 @@ export interface ProjectEntry {
 }
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    name: 'Mugsheet',
+    tagline:
+      'Turn your GTA 6 stats into a card for TikTok or Instagram. An unofficial fan project.',
+    role: 'Creator',
+    icon: IdIcon,
+    accentClass: 'from-[#ff6a13] to-[#b43e00]',
+    imageUrl: '/projects/mugsheet.jpg',
+    links: [{ label: 'Live', url: 'https://mugsheet.pages.dev/' }],
+  },
   {
     name: 'Beach Chess',
     tagline: 'A sandy first chess game — meet the pieces, collect shells and build a sandcastle.',
