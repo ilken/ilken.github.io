@@ -12,63 +12,57 @@ export interface ColorGroup {
 
 export const COLOR_GROUPS: ColorGroup[] = [
   {
-    name: 'Chrome',
+    name: 'Surfaces',
     tokens: [
-      { token: 'chrome', role: 'Menu drawer, player bar' },
-      { token: 'chrome-raised', role: 'Active pill, hover' },
-      { token: 'chrome-text', role: 'Text on chrome', on: 'chrome' },
-      { token: 'chrome-muted', role: 'Secondary text on chrome', on: 'chrome-raised' },
+      { token: 'page', role: 'Page, and the floor of every render' },
+      { token: 'raised', role: 'Cards' },
+      { token: 'line', role: 'Dividers' },
+      { token: 'screen', role: 'Monitors, radio player, timeline tracks' },
     ],
   },
   {
-    name: 'Content',
+    name: 'Text',
     tokens: [
-      { token: 'cream', role: 'Main surface' },
-      { token: 'cream-raised', role: 'Cards, now playing' },
-      { token: 'cream-sunken', role: 'Dividers, skeletons, soft pills' },
-    ],
-  },
-  {
-    name: 'Ink',
-    tokens: [
-      { token: 'ink', role: 'Headings, body', on: 'cream' },
-      { token: 'ink-soft', role: 'Supporting text', on: 'cream-raised' },
-      { token: 'ink-muted', role: 'Meta lines', on: 'cream-raised' },
+      { token: 'ink', role: 'Headings, body', on: 'page' },
+      { token: 'soft', role: 'Body on cards and screens', on: 'raised' },
+      { token: 'muted', role: 'Supporting text', on: 'page' },
     ],
   },
   {
     name: 'Accent',
     tokens: [
-      { token: 'lime', role: 'Play, active, focus on chrome', on: 'chrome' },
-      { token: 'lime-ink', role: 'Text on lime', on: 'lime' },
-      { token: 'ember', role: 'Hero, links on hover, focus on cream', on: 'cream' },
-      { token: 'ember-deep', role: 'Hero gradient end' },
+      { token: 'sky', role: 'Buttons, focus, the current job', on: 'page' },
+      { token: 'sky-bright', role: 'Button hover', on: 'sky-ink' },
+      { token: 'sky-ink', role: 'Text on sky', on: 'sky' },
+      { token: 'steel', role: 'Past jobs on the timeline' },
+    ],
+  },
+  {
+    name: 'Radio',
+    tokens: [
+      { token: 'amber', role: 'Song title', on: 'screen' },
+      { token: 'amber-dim', role: 'Artist', on: 'screen' },
     ],
   },
 ]
 
 export const TYPE_SCALE = [
-  { label: 'Hero', className: 'text-4xl font-extrabold tracking-tight', spec: '36–48px · 800' },
-  { label: 'Section title', className: 'text-title font-bold tracking-tight', spec: '22px · 700' },
-  { label: 'Card title', className: 'text-lg font-bold', spec: '18px · 700' },
-  { label: 'Body', className: 'text-sm leading-relaxed', spec: '14px · 400 · 1.6' },
-  {
-    label: 'Meta',
-    className: 'text-xs font-semibold uppercase tracking-[0.15em]',
-    spec: '12px · 600 · caps',
-  },
+  { label: 'Title', className: 'text-title font-semibold', spec: '34 to 52px · 600' },
+  { label: 'Feature', className: 'text-feature font-semibold', spec: '38px · 600' },
+  { label: 'Card', className: 'text-card font-semibold', spec: '22px · 600' },
+  { label: 'Item', className: 'text-item font-semibold', spec: '18px · 600' },
+  { label: 'Body', className: 'text-body', spec: '17px · 400' },
+  { label: 'Meta', className: 'text-meta text-muted', spec: '15px · 400' },
+  { label: 'Terminal', className: 'font-mono text-meta', spec: 'JetBrains Mono · 400' },
 ]
 
 export const MOTION_TOKENS = [
-  { name: 'Micro', value: '150ms', use: 'Hover, press, icon swaps' },
-  { name: 'Standard', value: '250ms', use: 'Card lift, nav pill' },
-  { name: 'Page', value: '400ms', use: 'Fade-up reveal, 80ms stagger' },
-  { name: 'Easing', value: 'cubic-bezier(0.22, 1, 0.36, 1)', use: 'Every transition' },
+  { name: 'Lift', value: '200ms', use: 'Desk items, labels, colour changes' },
+  { name: 'Move', value: '300ms', use: 'Project images, the radio player' },
+  { name: 'Easing', value: 'cubic-bezier(0.22, 1, 0.36, 1)', use: 'Anything that moves' },
 ]
 
 export const RADII = [
-  { name: 'Window', className: 'rounded-3xl', value: '24px' },
-  { name: 'Card', className: 'rounded-2xl', value: '16px' },
-  { name: 'Artwork', className: 'rounded-xl', value: '12px' },
-  { name: 'Pill', className: 'rounded-full', value: 'full' },
+  { name: 'Control', className: 'rounded-control', value: '6px' },
+  { name: 'Panel', className: 'rounded-panel', value: '8px' },
 ]
