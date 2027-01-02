@@ -1,218 +1,109 @@
 @import 'tailwindcss';
+@import './scenes.css';
 
 @theme {
-  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Chrome (sidebar, player bar) */
-  --color-chrome: #3b3734;
-  --color-chrome-raised: #4a4541;
-  --color-chrome-deep: #322e2b;
-  --color-chrome-text: #f5f2ee;
-  --color-chrome-muted: #b8b2ac; /* lightest that keeps 4.5:1 on chrome-raised */
+  --breakpoint-*: initial;
+  --breakpoint-md: 700px;
+  --breakpoint-lg: 1100px;
 
-  /* Content surfaces */
-  --color-cream: #faf7f1;
-  --color-cream-raised: #f1ece3;
-  --color-cream-sunken: #e9e3d8;
+  /* The floor in every render is this exact colour: changing it means re-rendering. */
+  --color-page: #1b1b1c;
+  --color-raised: #262729;
+  --color-line: #37393d;
+  --color-screen: #0b0e12;
 
-  /* Text on cream */
-  --color-ink: #2e2a27;
-  --color-ink-soft: #6f6962;
-  --color-ink-muted: #706a63; /* lightest that keeps 4.5:1 on cream-raised; size carries hierarchy */
+  --color-ink: #eceae5;
+  --color-soft: #c3c6ca;
+  --color-muted: #a9adb3;
+  --color-steel: #767b82;
 
-  /* Accent */
-  --color-lime: #dff24b;
-  --color-lime-ink: #2b2b1f;
+  --color-sky: #7fc3f2;
+  --color-sky-bright: #a3d5f7;
+  --color-sky-ink: #0d1c28;
 
-  /* Hero */
-  --color-ember: #a14613;
-  --color-ember-deep: #6e300d;
+  --color-amber: #ffb45a;
+  --color-amber-dim: #c98a45;
 
-  /* Type scale beyond Tailwind's defaults (xs meta, sm body, lg card title, 4xl-5xl hero) */
-  --text-title: 1.375rem;
-  --text-title--line-height: 1.3;
+  --text-title: clamp(34px, 3.6vw, 52px);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.032em;
+  --text-feature: 38px;
+  --text-feature--line-height: 1.05;
+  --text-feature--letter-spacing: -0.028em;
+  --text-card: 22px;
+  --text-card--line-height: 1.25;
+  --text-item: 18px;
+  --text-item--line-height: 1.35;
+  --text-body: 17px;
+  --text-body--line-height: 1.6;
+  --text-meta: 15px;
+  --text-meta--line-height: 1.5;
 
-  --shadow-card: 0 8px 30px rgb(59 55 52 / 0.08);
-  --shadow-bar: 0 -8px 30px rgb(50 46 43 / 0.25);
+  --radius-control: 6px;
+  --radius-panel: 8px;
 
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-float: 0 18px 40px rgb(0 0 0 / 0.5);
 
-  --animate-fade-up: fade-up 0.4s var(--ease-out-quint) both;
-  --animate-eq: eq 0.9s ease-in-out infinite;
-  --animate-shimmer: shimmer 1.6s linear infinite;
-  --animate-grow-x: grow-x 0.4s var(--ease-out-quint) 150ms both;
-  --animate-fade-in: fade-in 0.4s var(--ease-out-quint) 200ms both;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes eq {
-    0%,
-    100% {
-      transform: scaleY(0.3);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-
-  @keyframes shimmer {
-    from {
-      background-position: 200% 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
-
-  @keyframes grow-x {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes fade-in {
-    /* no `to` block — settles on the element's own computed opacity */
-    from {
-      opacity: 0;
-    }
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes drawer-in {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes nav-pill-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0.7);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    @apply font-sans antialiased;
-  }
-
-  button,
-  a,
-  [role='button'] {
-    cursor: pointer;
+    @apply bg-page font-sans antialiased;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
   }
 
   body {
-    @apply bg-chrome-deep text-ink;
-    background-image: radial-gradient(120% 90% at 70% 0%, #4b443f 0%, #38332f 45%, #2c2825 100%);
+    @apply overflow-x-hidden text-body text-ink;
   }
 
   ::selection {
-    @apply bg-lime text-lime-ink;
+    @apply bg-sky text-sky-ink;
   }
 
-  :root {
-    --focus-ring: var(--color-lime);
+  button {
+    cursor: pointer;
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-sky);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 }
 
-@layer utilities {
-  /* Focus ring per surface: lime on chrome (default), ember on cream, cream on ember. */
-  .surface-light {
-    --focus-ring: var(--color-ember);
-  }
-  .surface-dark {
-    --focus-ring: var(--color-lime);
-  }
-  .surface-ember {
-    --focus-ring: var(--color-cream);
-  }
+@utility wrap {
+  width: min(1236px, 100% - 80px);
+  margin-inline: auto;
 
-  .stagger > * {
-    animation: var(--animate-fade-up);
+  @variant max-md {
+    width: calc(100% - 40px);
   }
-  .stagger > *:nth-child(2) {
-    animation-delay: 80ms;
-  }
-  .stagger > *:nth-child(3) {
-    animation-delay: 160ms;
-  }
-  .stagger > *:nth-child(4) {
-    animation-delay: 240ms;
-  }
-  .stagger > *:nth-child(5) {
-    animation-delay: 320ms;
-  }
-  .stagger > *:nth-child(6) {
-    animation-delay: 400ms;
-  }
+}
 
-  .nav-pill-active {
-    position: relative;
-    isolation: isolate;
-  }
-  .nav-pill-active::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 9999px;
-    background: var(--color-chrome-raised);
-    transform-origin: left center;
-    animation: nav-pill-in 250ms var(--ease-out-quint) both;
-  }
-
-  .marquee-mask {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    gap: 2rem;
-    animation: marquee 12s linear infinite;
-  }
+@utility edge-fade {
+  --fade-x: 5%;
+  --fade-y: 4%;
+  mask:
+    linear-gradient(90deg, transparent, #000 var(--fade-x) calc(100% - var(--fade-x)), transparent)
+      intersect,
+    linear-gradient(transparent, #000 var(--fade-y) calc(100% - var(--fade-y)), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

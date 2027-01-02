@@ -1,0 +1,301 @@
+@layer components {
+  /* Position inside a rendered scene, as percentages from lib/scene.ts. */
+  .placed {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+  }
+
+  .stage {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    height: min(62.5vw, max(100svh, 56vw));
+  }
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 9cqw;
+    background: linear-gradient(transparent, var(--color-page));
+    pointer-events: none;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1440 / 900;
+  }
+  .scene-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .site-header {
+    position: absolute;
+    z-index: 6;
+    inset: 0 0 auto;
+    height: 4cqw;
+    min-height: 54px;
+    padding: 0 7.1cqw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .monitor {
+    z-index: 3;
+    overflow: hidden;
+  }
+  .monitor-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.6cqw 2.7cqw 2.1cqw;
+    background: linear-gradient(160deg, #10151b, var(--color-screen) 60%);
+  }
+  .monitor-intro h1 {
+    font-size: 2.85cqw;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .monitor-intro p {
+    font-size: max(15px, 1.13cqw);
+    line-height: 1.55;
+    color: var(--color-soft);
+    max-width: 54ch;
+  }
+
+  .monitor-profile {
+    background: linear-gradient(100deg, var(--color-screen) 44%, #16283a 78%, #1d3a55);
+  }
+  .monitor-profile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(11 14 18 / 0.6), transparent 36%);
+  }
+  .monitor-profile pre {
+    position: relative;
+    z-index: 2;
+    padding: 2.1cqw 0 0 2cqw;
+    font-family: var(--font-mono);
+    font-size: max(12px, 0.92cqw);
+    line-height: 1.66;
+    color: var(--color-soft);
+  }
+  .monitor-profile img {
+    --photo-fade: linear-gradient(to left, #000 42%, transparent 94%);
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 60%;
+    object-fit: cover;
+    object-position: 56% 50%;
+    mix-blend-mode: luminosity;
+    opacity: 0.9;
+    mask-image: var(--photo-fade);
+  }
+  .terminal-prompt {
+    color: #868d96;
+  }
+  .terminal-string {
+    color: #e6dcc6;
+  }
+  .terminal-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    background: var(--color-soft);
+    vertical-align: -0.2em;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  .hotspot {
+    z-index: 4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lifted {
+    max-width: none;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-settle);
+    pointer-events: none;
+  }
+  .hotspot-label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 20px);
+    transform: translate(-50%, 6px);
+    white-space: nowrap;
+    background: var(--color-ink);
+    color: var(--color-page);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1;
+    padding: 10px 12px;
+    border-radius: 5px;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      transform 0.2s var(--ease-settle);
+    pointer-events: none;
+  }
+  .hotspot:is(:hover, :focus-visible) {
+    z-index: 8;
+  }
+  .hotspot:is(:hover, :focus-visible) :is(.lifted, .hotspot-label) {
+    opacity: 1;
+  }
+  .hotspot:is(:hover, :focus-visible) .hotspot-label {
+    transform: translate(-50%, 0);
+  }
+
+  .desk-hint {
+    position: absolute;
+    z-index: 5;
+    left: 7.1cqw;
+    top: 86.5%;
+    font-size: max(15px, 1.1cqw);
+    color: var(--color-muted);
+  }
+  .desk-phone {
+    display: none;
+  }
+
+  .tile:is(:hover, :focus-visible, [aria-pressed='true']) {
+    z-index: 2;
+  }
+  .tile:is(:hover, :focus-visible, [aria-pressed='true']) .lifted {
+    opacity: 1;
+  }
+
+  @media (min-width: 1100px) and (max-width: 1299px) {
+    .monitor-intro {
+      padding-block: 2cqw 1.8cqw;
+    }
+    .monitor-intro p {
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: none;
+    }
+    .monitor-profile pre {
+      padding-top: 1.7cqw;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .stage {
+      height: auto;
+      container-type: normal;
+    }
+    .stage::after,
+    .desk-hint,
+    .scene-image,
+    .desk-wide {
+      display: none;
+    }
+    .scene {
+      position: relative;
+      aspect-ratio: auto;
+      padding: 68px 20px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: linear-gradient(#303236, #1b1c1e);
+    }
+    .site-header {
+      height: 64px;
+      padding: 0 20px;
+    }
+    .monitor {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: 530px;
+      border: 7px solid #08090a;
+      border-radius: 8px;
+    }
+    .monitor-intro {
+      padding: 26px 24px;
+    }
+    .monitor-intro h1 {
+      font-size: 28px;
+    }
+    .monitor-intro p {
+      font-size: 16px;
+    }
+    .monitor-profile {
+      background: linear-gradient(#24496b, var(--color-screen) 54%);
+    }
+    .monitor-profile::after {
+      display: none;
+    }
+    .monitor-profile img {
+      --photo-fade: linear-gradient(#000 50%, transparent);
+      inset: 0 0 auto;
+      width: 100%;
+      height: 58%;
+      object-position: 50% 42%;
+    }
+    .monitor-profile pre {
+      font-size: 12.5px;
+      padding: 246px 0 0 20px;
+    }
+    .terminal-prompt {
+      color: var(--color-ink);
+    }
+    .desk-phone {
+      display: block;
+      position: relative;
+      grid-column: 1 / -1;
+      aspect-ratio: 390 / 420;
+      width: min(620px, 100%);
+      margin: -30px auto 0;
+      mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
+    }
+    .desk-phone > img {
+      width: 100%;
+      mask-image: linear-gradient(transparent 4%, #000 26% 94%, transparent);
+    }
+  }
+
+  @media (max-width: 699px) {
+    .scene {
+      grid-template-columns: 1fr;
+      padding: 62px 12px 0;
+    }
+    .monitor {
+      height: auto;
+    }
+    .monitor-intro {
+      gap: 20px;
+    }
+    .monitor-intro h1 {
+      font-size: 30px;
+    }
+    .monitor-profile {
+      height: 540px;
+    }
+    .monitor-profile pre {
+      font-size: 12px;
+    }
+    .desk-phone {
+      margin: -50px -12px 0;
+      width: auto;
+      mask-image: none;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,57 +1,41 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 
-import { HomeHero } from '@/components/home/HomeHero'
-import { ArtistCircle } from '@/components/music/ArtistCircle'
-import { SongList } from '@/components/music/SongList'
-import { ErrorNote } from '@/components/ui/ErrorNote'
-import { SectionHeader } from '@/components/ui/SectionHeader'
-import { SongRowSkeletons } from '@/components/ui/Skeleton'
-import { interleaveSongs, songToTrack, useArtistAlbums, useArtistSongs } from '@/hooks/use-music'
-import { upscaleArtwork } from '@/lib/itunes'
-
-const TOP_SONGS_PER_ARTIST = 2
+import { DeskHero } from '@/components/desk/DeskHero'
+import { CareerSection } from '@/components/sections/CareerSection'
+import { HarnessSection } from '@/components/sections/HarnessSection'
+import { OffTheClockSection } from '@/components/sections/OffTheClockSection'
+import { ProjectsSection } from '@/components/sections/ProjectsSection'
+import { SetupSection } from '@/components/sections/SetupSection'
+import { SiteFooter } from '@/components/sections/SiteFooter'
+import { RadioPlayer } from '@/components/ui/RadioPlayer'
+import type { HobbyId } from '@/data/hobbies.constants'
+import { useRadio } from '@/hooks/use-radio'
 
 export const Route = createFileRoute('/')({ component: HomePage })
 
 function HomePage() {
-  const albums = useArtistAlbums()
-  const songs = useArtistSongs()
-  const topTracks = interleaveSongs(songs.byArtist, TOP_SONGS_PER_ARTIST).map(songToTrack)
+  const [hobby, setHobby] = useState<HobbyId>('city')
+  const radio = useRadio()
 
   return (
-    <div className="stagger flex flex-col gap-10">
-      <HomeHero tracks={topTracks} />
-
-      <section>
-        <SectionHeader title="Popular artists" seeAllTo="/albums" />
-        {albums.isError ? (
-          <ErrorNote />
-        ) : (
-          <div className="flex flex-wrap gap-6">
-            {albums.byArtist.map(({ artist, albums: artistAlbums }) => (
-              <ArtistCircle
-                key={artist.id}
-                name={artist.name}
-                genre={artist.genre}
-                imageUrl={
-                  artistAlbums[0] ? upscaleArtwork(artistAlbums[0].artworkUrl100, 400) : undefined
-                }
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section>
-        <SectionHeader title="Recently played" seeAllTo="/songs" />
-        {songs.isError ? (
-          <ErrorNote />
-        ) : songs.isLoading ? (
-          <SongRowSkeletons />
-        ) : (
-          <SongList tracks={topTracks} />
-        )}
-      </section>
-    </div>
+    <>
+      <a
+        href="#harness"
+        className="absolute -top-20 left-4 z-50 bg-sky px-[18px] py-3 text-sky-ink focus:top-4"
+      >
+        Skip the desk
+      </a>
+      <main>
+        <DeskHero radio={radio} onPickHobby={setHobby} />
+        <HarnessSection />
+        <ProjectsSection />
+        <CareerSection />
+        <OffTheClockSection picked={hobby} onPick={setHobby} radio={radio} />
+        <SetupSection />
+      </main>
+      <SiteFooter />
+      <RadioPlayer radio={radio} />
+    </>
   )
 }

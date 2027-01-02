@@ -9,60 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SongsRouteImport } from './routes/songs'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as HobbiesRouteImport } from './routes/hobbies'
-import { Route as GamesRouteImport } from './routes/games'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as EducationRouteImport } from './routes/education'
 import { Route as DesignRouteImport } from './routes/design'
-import { Route as BooksRouteImport } from './routes/books'
-import { Route as AlbumsRouteImport } from './routes/albums'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
 
-const SongsRoute = SongsRouteImport.update({
-  id: '/songs',
-  path: '/songs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HobbiesRoute = HobbiesRouteImport.update({
-  id: '/hobbies',
-  path: '/hobbies',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesRoute = GamesRouteImport.update({
-  id: '/games',
-  path: '/games',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EducationRoute = EducationRouteImport.update({
-  id: '/education',
-  path: '/education',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DesignRoute = DesignRouteImport.update({
   id: '/design',
   path: '/design',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BooksRoute = BooksRouteImport.update({
-  id: '/books',
-  path: '/books',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlbumsRoute = AlbumsRouteImport.update({
-  id: '/albums',
-  path: '/albums',
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -73,137 +31,36 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/albums': typeof AlbumsRoute
-  '/books': typeof BooksRoute
+  '/$': typeof SplatRoute
   '/design': typeof DesignRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
-  '/games': typeof GamesRoute
-  '/hobbies': typeof HobbiesRoute
-  '/projects': typeof ProjectsRoute
-  '/songs': typeof SongsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/albums': typeof AlbumsRoute
-  '/books': typeof BooksRoute
+  '/$': typeof SplatRoute
   '/design': typeof DesignRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
-  '/games': typeof GamesRoute
-  '/hobbies': typeof HobbiesRoute
-  '/projects': typeof ProjectsRoute
-  '/songs': typeof SongsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/albums': typeof AlbumsRoute
-  '/books': typeof BooksRoute
+  '/$': typeof SplatRoute
   '/design': typeof DesignRoute
-  '/education': typeof EducationRoute
-  '/experience': typeof ExperienceRoute
-  '/games': typeof GamesRoute
-  '/hobbies': typeof HobbiesRoute
-  '/projects': typeof ProjectsRoute
-  '/songs': typeof SongsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/albums'
-    | '/books'
-    | '/design'
-    | '/education'
-    | '/experience'
-    | '/games'
-    | '/hobbies'
-    | '/projects'
-    | '/songs'
+  fullPaths: '/' | '/$' | '/design'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/albums'
-    | '/books'
-    | '/design'
-    | '/education'
-    | '/experience'
-    | '/games'
-    | '/hobbies'
-    | '/projects'
-    | '/songs'
-  id:
-    | '__root__'
-    | '/'
-    | '/albums'
-    | '/books'
-    | '/design'
-    | '/education'
-    | '/experience'
-    | '/games'
-    | '/hobbies'
-    | '/projects'
-    | '/songs'
+  to: '/' | '/$' | '/design'
+  id: '__root__' | '/' | '/$' | '/design'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AlbumsRoute: typeof AlbumsRoute
-  BooksRoute: typeof BooksRoute
+  SplatRoute: typeof SplatRoute
   DesignRoute: typeof DesignRoute
-  EducationRoute: typeof EducationRoute
-  ExperienceRoute: typeof ExperienceRoute
-  GamesRoute: typeof GamesRoute
-  HobbiesRoute: typeof HobbiesRoute
-  ProjectsRoute: typeof ProjectsRoute
-  SongsRoute: typeof SongsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/songs': {
-      id: '/songs'
-      path: '/songs'
-      fullPath: '/songs'
-      preLoaderRoute: typeof SongsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hobbies': {
-      id: '/hobbies'
-      path: '/hobbies'
-      fullPath: '/hobbies'
-      preLoaderRoute: typeof HobbiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games': {
-      id: '/games'
-      path: '/games'
-      fullPath: '/games'
-      preLoaderRoute: typeof GamesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/education': {
-      id: '/education'
-      path: '/education'
-      fullPath: '/education'
-      preLoaderRoute: typeof EducationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/design': {
       id: '/design'
       path: '/design'
@@ -211,18 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/books': {
-      id: '/books'
-      path: '/books'
-      fullPath: '/books'
-      preLoaderRoute: typeof BooksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/albums': {
-      id: '/albums'
-      path: '/albums'
-      fullPath: '/albums'
-      preLoaderRoute: typeof AlbumsRouteImport
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -237,15 +87,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AlbumsRoute: AlbumsRoute,
-  BooksRoute: BooksRoute,
+  SplatRoute: SplatRoute,
   DesignRoute: DesignRoute,
-  EducationRoute: EducationRoute,
-  ExperienceRoute: ExperienceRoute,
-  GamesRoute: GamesRoute,
-  HobbiesRoute: HobbiesRoute,
-  ProjectsRoute: ProjectsRoute,
-  SongsRoute: SongsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
