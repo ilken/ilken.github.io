@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { DeskHero } from '@/components/desk/DeskHero'
 import { CareerSection } from '@/components/sections/CareerSection'
@@ -17,6 +17,13 @@ export const Route = createFileRoute('/')({ component: HomePage })
 function HomePage() {
   const [hobby, setHobby] = useState<HobbyId>('city')
   const radio = useRadio()
+
+  // Web fonts change the page height, which leaves a first visit to /#section short of it.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return
+    void document.fonts.ready.then(() => target.scrollIntoView({ behavior: 'instant' }))
+  }, [])
 
   return (
     <>

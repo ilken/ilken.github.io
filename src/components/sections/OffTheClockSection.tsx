@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import {
@@ -69,6 +69,18 @@ function HobbyTiles({ layout, picked, onPick }: HobbyTilesProps) {
   )
 }
 
+function MusicButton({ radio }: { radio: Radio }) {
+  const { status, prepare, toggle } = radio
+
+  useEffect(() => prepare(), [prepare])
+
+  return (
+    <button type="button" onClick={toggle} className={CARD_ACTION_CLASS}>
+      {status === 'on' ? 'Stop the music' : 'Play In the End'}
+    </button>
+  )
+}
+
 function HobbyCard({ hobby, radio }: { hobby: HobbyEntry; radio: Radio }) {
   return (
     <div
@@ -82,11 +94,7 @@ function HobbyCard({ hobby, radio }: { hobby: HobbyEntry; radio: Radio }) {
           {hobby.link.label}
         </a>
       )}
-      {hobby.id === 'music' && (
-        <button type="button" onClick={radio.toggle} className={CARD_ACTION_CLASS}>
-          {radio.status === 'off' ? 'Play In the End' : 'Stop the music'}
-        </button>
-      )}
+      {hobby.id === 'music' && <MusicButton radio={radio} />}
     </div>
   )
 }

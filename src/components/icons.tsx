@@ -25,3 +25,19 @@ export function StopIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+export function PauseIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 14 14" fill="currentColor" className={className} aria-hidden>
+      <path d="M2 2h3.5v10H2zM8.5 2H12v10H8.5z" />
+    </svg>
+  )
+}
+
+export function PlayIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 14 14" fill="currentColor" className={className} aria-hidden>
+      <path d="M3 1.5v11L12 7z" />
+    </svg>
+  )
+}

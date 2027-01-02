@@ -33,14 +33,10 @@ export function DeskHero({ radio, onPickHobby }: DeskHeroProps) {
     <div className="stage">
       <SiteHeader />
       <div className="scene">
-        <img
-          loading="lazy"
-          className="scene-image"
-          src="/desk/desk.webp"
-          width="1440"
-          height="900"
-          alt=""
-        />
+        <picture>
+          <source media="(min-width: 1100px)" srcSet="/desk/desk.webp" />
+          <img className="scene-image" src="/desk/deskm.webp" fetchPriority="high" alt="" />
+        </picture>
         <div className="placed monitor monitor-intro" style={SCREEN.area}>
           <h1>{PROFILE.headline}</h1>
           <p>{PROFILE.intro}</p>

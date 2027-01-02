@@ -44,12 +44,14 @@ export function DeskHotspot({ item, layout, radio, onPickHobby }: DeskHotspotPro
       <button
         type="button"
         onClick={radio.toggle}
+        onPointerEnter={radio.prepare}
+        onFocus={radio.prepare}
         className="placed hotspot"
         style={styles.area}
         data-item={id}
       >
         {lifted}
-        <span className="hotspot-label">{radio.status === 'off' ? label : 'Stop the music'}</span>
+        <span className="hotspot-label">{radio.status === 'on' ? 'Stop the music' : label}</span>
       </button>
     )
   }

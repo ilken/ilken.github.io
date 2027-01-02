@@ -13,8 +13,8 @@ export function RadioPlayer({ radio }: { radio: Radio }) {
     >
       <button
         type="button"
-        aria-label="Stop"
-        onClick={radio.stop}
+        aria-label={radio.status === 'failed' ? 'Dismiss' : 'Stop'}
+        onClick={radio.dismiss}
         className="grid size-11 place-items-center rounded-control bg-raised text-ink"
       >
         <StopIcon className="size-3.5" />

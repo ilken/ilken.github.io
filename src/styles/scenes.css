@@ -284,7 +284,7 @@
       height: 540px;
     }
     .monitor-profile pre {
-      font-size: 12px;
+      font-size: min(12px, 3.5vw);
     }
     .desk-phone {
       margin: -50px -12px 0;
